@@ -13,6 +13,11 @@ import org.junit.jupiter.api.Test;
  */
 public class DockTest
 {
+    private Dock d;
+    private EBCompany iber;
+    private Location loc, loc2;
+    private ElectricBike bici;
+
     /**
      * Default constructor for test class DockTest
      */
@@ -28,6 +33,11 @@ public class DockTest
     @BeforeEach
     public void setUp()
     {
+        d = new Dock("CC01_02",2,1);
+        loc = new Location(1,1);
+        loc2 = new Location(3,5);
+        iber = new EBCompany("bicis");
+        bici= new ElectricBike(iber,loc,loc2,"AAAAAA",60);
     }
 
     /**
@@ -46,7 +56,6 @@ public class DockTest
     @Test
     public void testCreateDock()
     {
-        Dock d = new Dock("CC01_02",2,1);
         assertEquals("CC01_02",d.getIdDock());
         assertEquals(2,d.getChargingSpeed());
         assertEquals(1,d.getChargingFee());
@@ -60,11 +69,6 @@ public class DockTest
     @Test
     public void testAddBike()
     {
-        Dock d = new Dock("CC01_02",2,1);
-        EBCompany iber = new EBCompany("bicis");
-        Location loc = new Location(1,1);
-        Location loc2 = new Location(3,5);
-        ElectricBike bici= new ElectricBike(iber,loc,loc2,"AAAAAA",60);
         d.addBike(bici);
         assertEquals(bici,d.getBikesRecharged().get(0));
     }
@@ -75,7 +79,6 @@ public class DockTest
     @Test
     public void testOcupedDock()
     {
-        Dock d = new Dock("CC01_02",2,1);
         d.setOcupedDock();
         assertEquals(false,d.getDockFree());
     }
@@ -86,7 +89,6 @@ public class DockTest
     @Test
     public void testSetAmountCollected()
     {
-        Dock d = new Dock("CC01_02",2,1);
         d.setAmountCollected(1);
         assertEquals(1,d.getAmountCollected());
     }
@@ -96,7 +98,6 @@ public class DockTest
     @Test
     public void testToString()
     {
-        Dock d = new Dock("CC01_02",2,1);
         assertEquals("(Dock: CC01_02, 2wh, 1.0€, 0, 0.0€)",d.toString());
     }
     
@@ -106,11 +107,6 @@ public class DockTest
     @Test
     public void testRecharge()
     {
-        Dock d = new Dock("CC01_02",2,1);
-        EBCompany iber = new EBCompany("bicis");
-        Location loc = new Location(1,1);
-        Location loc2 = new Location(3,5);
-        ElectricBike bici= new ElectricBike(iber,loc,loc2,"AAAAAA",60);
         assertEquals(1,d.recharge(1,bici));
         assertEquals(1,d.getAmountCollected());
         assertEquals(bici,d.getBikesRecharged().get(0));

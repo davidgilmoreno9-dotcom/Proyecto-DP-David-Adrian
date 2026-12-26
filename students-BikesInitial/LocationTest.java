@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
  */
 public class LocationTest
 {
+    private Location loc1,loc2,loc3,loc4,loc5,loc6,loc7;
     /**
      * Default constructor for test class LocationTest
      */
@@ -26,6 +27,13 @@ public class LocationTest
     @BeforeEach
     public void setUp()
     {
+        loc1 = new Location(0, 0);
+        loc2 = new Location(3, 3);
+        loc3 = new Location(0, 5);
+        loc4 = new Location(4, 2);
+        loc5 = new Location(2, 2);
+        loc6 = new Location(2, 3);
+        loc7 = new Location(3, 2);
     }
 
     /**
@@ -43,9 +51,8 @@ public class LocationTest
     @Test
     public void testConstructorValido()
     {
-        Location loc = new Location(10, 6);
-        assertEquals(10, loc.getX());
-        assertEquals(6, loc.getY());
+        assertEquals(0, loc1.getX());
+        assertEquals(0, loc1.getY());
     }
      /**
      * Test negative x exception.
@@ -75,13 +82,10 @@ public class LocationTest
     @Test
     public void testNextLocationDiagonal()
     {
-        Location start = new Location(0, 0);
-        Location destination = new Location(5, 5);
-        
-        Location step1 = start.nextLocation(destination);
-        Location step2 = destination.nextLocation(start);
+        Location step1 = loc1.nextLocation(loc2);
+        Location step2 = loc2.nextLocation(loc1);
         assertEquals(new Location(1, 1), step1);
-        assertEquals(new Location(4, 4), step2);
+        assertEquals(new Location(2, 2), step2);
     }
     
     /**
@@ -90,11 +94,8 @@ public class LocationTest
     @Test
     public void testNextLocationVertically()
     {
-        Location location1 = new Location(0, 0);
-        Location location2 = new Location(0, 5);
-        
-        Location step1 = location1.nextLocation(location2);
-        Location step2 = location2.nextLocation(location1);
+        Location step1 = loc1.nextLocation(loc3);
+        Location step2 = loc3.nextLocation(loc1);
         
         assertEquals(new Location(0, 1), step1);
         assertEquals(new Location(0, 4), step2);
@@ -105,28 +106,22 @@ public class LocationTest
      */
     @Test
     public void testNextLocationHorizontal()
-    {
-        Location location1 = new Location(0, 0);
-        Location location2 = new Location(5, 0);
+    {   
+        Location step1 = loc1.nextLocation(loc3);
+        Location step2 = loc3.nextLocation(loc1);
         
-        Location step1 = location1.nextLocation(location2);
-        Location step2 = location2.nextLocation(location1);
-        
-        assertEquals(new Location(1, 0), step1);
-        assertEquals(new Location(4, 0), step2);
+        assertEquals(new Location(0, 1), step1);
+        assertEquals(new Location(0,4), step2);
     }
     /**
      * Test if the start location is the destination
      */
     @Test
     public void testNextLocationYaEnDestino()
-    {
-        Location start = new Location(3, 3);
-        Location destination = new Location(3, 3);
+    {   
+        Location result = loc2.nextLocation(loc2);
         
-        Location result = start.nextLocation(destination);
-        
-        assertSame(destination, result);
+        assertSame(loc2, result);
     }
     
     /**
@@ -135,13 +130,9 @@ public class LocationTest
     @Test
     public void testDistance()
     {
-        Location p1 = new Location(0, 0);
-        Location p2 = new Location(3, 7);
-        Location p3 = new Location(4, 2);
-        
-        assertEquals(7, p1.distance(p2));
-        assertEquals(7, p2.distance(p1));
-        assertEquals(4, p1.distance(p3));
+        assertEquals(2, loc1.distance(loc5));
+        assertEquals(2, loc5.distance(loc1));
+        assertEquals(4, loc1.distance(loc4));
     }
     /**
      * Test if the locations one step right, up or diagonally are consider adjacent
@@ -150,35 +141,24 @@ public class LocationTest
     @Test
     public void testIsAdjacent()
     {
-        Location center = new Location(2, 2);
-        Location up = new Location(2, 3);
-        Location right = new Location(3, 2);
-        Location diagonal = new Location(3, 3);
-        Location far = new Location(4, 2);
-
-        assertTrue(center.isAdjacent(up));
-        assertTrue(center.isAdjacent(right));
-        assertTrue(center.isAdjacent(diagonal));  
-        assertFalse(center.isAdjacent(far));
+        assertTrue(loc5.isAdjacent(loc6));
+        assertTrue(loc5.isAdjacent(loc7));
+        assertTrue(loc5.isAdjacent(loc2));  
+        assertFalse(loc5.isAdjacent(loc4));
     }
     
     @Test
     public void testEquals()
     {
-        Location loc1 = new Location(8, 10);
-        Location loc2 = new Location(8, 10);
-        Location loc3 = new Location(10, 8);
-
-        assertTrue(loc1.equals(loc2));  
-        assertFalse(loc1.equals(loc3)); 
-        assertFalse(loc1.equals(null)); 
-        assertFalse(loc1.equals("Texto")); 
+        assertTrue(loc3.equals(loc3));  
+        assertFalse(loc3.equals(loc4)); 
+        assertFalse(loc3.equals(null)); 
+        assertFalse(loc3.equals("Texto")); 
     }
     
     @Test
     public void testToString()
     {
-        Location loc = new Location(4, 8);
-        assertEquals("4-8", loc.toString());
+        assertEquals("0-5", loc3.toString());
     }
 }

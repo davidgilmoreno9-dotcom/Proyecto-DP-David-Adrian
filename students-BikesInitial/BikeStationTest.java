@@ -13,6 +13,9 @@ import org.junit.jupiter.api.Test;
  */
 public class BikeStationTest
 {
+    private BikeStation est;
+    private Location loc;
+    private Dock d,d1,d2,d3,d4,d5,d6;
     /**
      * Default constructor for test class BikeStationTest
      */
@@ -28,6 +31,15 @@ public class BikeStationTest
     @BeforeEach
     public void setUp()
     {
+        loc = new Location(0,1);
+        est = new BikeStation("SS04",loc);
+        d = new Dock("CC01_02", 1, 1);
+        d1 = new Dock("CC31_02", 3, 1);
+        d2 = new Dock("CS01_02", 2, 1);
+        d3 = new Dock("PS01_02", 1, 4);
+        d4 = new Dock("GS01_02", 1, 2);
+        d5 = new Dock("SS01_05", 1, 3);
+        d6 = new Dock("CS01_03", 1, 4);
     }
 
     /**
@@ -45,11 +57,11 @@ public class BikeStationTest
      */
     @Test
     public void TestConstructor(){
-        BikeStation est = new BikeStation();
-        Location loc = new Location (0,0);
-        assertEquals("CC00",est.getId());
-        assertEquals(loc ,est.getLocation());
-        assertEquals(0,est.getNumberOfDocks());
+        BikeStation est1 = new BikeStation();
+        Location loc0 = new Location(0,0);
+        assertEquals("CC00",est1.getId());
+        assertEquals(loc0 ,est1.getLocation());
+        assertEquals(0,est1.getNumberOfDocks());
     }
     
     /**
@@ -57,8 +69,6 @@ public class BikeStationTest
      */
     @Test
     public void TestConstructorP(){
-        Location loc = new Location (0,1);
-        BikeStation est = new BikeStation("SS04",loc);
         assertEquals("SS04",est.getId());
         assertEquals(loc ,est.getLocation());
         assertEquals(0,est.getNumberOfDocks());
@@ -70,11 +80,6 @@ public class BikeStationTest
      */
     @Test
     public void TestGetFreeDock(){
-        Location loc = new Location (0,1);
-        BikeStation est = new BikeStation("SS04",loc);
-        Dock d = new Dock("CC01_02", 1, 1);
-        Dock d1 = new Dock("CC01_02", 3, 1);
-        Dock d2 = new Dock("CC01_02", 2, 1);
         est.addDock(d);
         est.addDock(d1);
         est.addDock(d2);
@@ -89,11 +94,6 @@ public class BikeStationTest
      */
     @Test
     public void TestGetNumbersOfDocks(){
-        Location loc = new Location (0,1);
-        BikeStation est = new BikeStation("SS04",loc);
-        Dock d = new Dock("CC01_02", 1, 1);
-        Dock d1 = new Dock("CC01_02", 3, 1);
-        Dock d2 = new Dock("CC01_02", 2, 1);
         est.addDock(d);
         est.addDock(d1);
         est.addDock(d2);
@@ -106,8 +106,6 @@ public class BikeStationTest
      */
     @Test
     public void TestSetLoacation(){
-        Location loc = new Location (0,1);
-        BikeStation est = new BikeStation("SS04",loc);
         Location loc2 = new Location(1,3);
         est.setLocation(loc2);
         assertEquals(loc2,est.getLocation());
@@ -119,11 +117,6 @@ public class BikeStationTest
      */
     @Test
     public void TestGetDocks(){
-        Location loc = new Location (0,1);
-        BikeStation est = new BikeStation("SS04",loc);
-        Dock d = new Dock("CC01_02", 1, 1);
-        Dock d1 = new Dock("CC01_02", 3, 1);
-        Dock d2 = new Dock("CC01_02", 2, 1);
         est.addDock(d);
         est.addDock(d1);
         est.addDock(d2);       
@@ -136,11 +129,6 @@ public class BikeStationTest
      */
     @Test
     public void TestGetDock(){
-        Location loc = new Location (0,1);
-        BikeStation est = new BikeStation("SS04",loc);
-        Dock d = new Dock("CC01_02", 1, 1);
-        Dock d1 = new Dock("CC31_02", 3, 1);
-        Dock d2 = new Dock("CS01_02", 2, 1);
         est.addDock(d);
         est.addDock(d1);
         est.addDock(d2);       
@@ -153,15 +141,6 @@ public class BikeStationTest
      */
     @Test
     public void TestAddDock(){
-        Location loc = new Location (0,1);
-        BikeStation est = new BikeStation("SS04",loc);
-        Dock d = new Dock("CC01_02", 1, 1);
-        Dock d1 = new Dock("CC31_02", 3, 1);
-        Dock d2 = new Dock("CS01_02", 2, 1);
-        Dock d3 = new Dock("PS01_02", 1, 4);
-        Dock d4 = new Dock("GS01_02", 1, 2);
-        Dock d5 = new Dock("SS01_05", 1, 3);
-        Dock d6 = new Dock("CS01_03", 1, 4);
         est.addDock(d);
         est.addDock(d1);
         est.addDock(d2);   

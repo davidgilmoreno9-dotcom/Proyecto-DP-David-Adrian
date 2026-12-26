@@ -1,3 +1,5 @@
+package GilMoreno_SerratLeal;
+
 import java.util.*;
 /**
  * Enumeration that defines the types of pre-configured demonstration scenarios 
